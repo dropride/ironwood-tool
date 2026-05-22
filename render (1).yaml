@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: ironwood-tool
+    runtime: static
+    staticPublishPath: .
+    plan: free

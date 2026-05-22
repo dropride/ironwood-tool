@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ironwood Hunting Co. — Mockup Generator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#141412;--panel:#0f0f0d;--surface:#1c1c19;--border:#2e2b26;
+  --border2:#3a3630;--text:#ffffff;--muted:#c8c8c8;--dim:#888888;
+  --green:#5a8040;--green2:#4a6c34;--amber:#a07830;--amber2:#c09040;
+  --red:#7a2a2a;--red2:#c05050;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Georgia',serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column}
+header{background:var(--panel);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.brand{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber2)}
+header h1{font-size:15px;font-weight:normal;letter-spacing:.06em}
+.hd{color:var(--dim)}
+.hbadge{margin-left:auto;font-size:10px;background:var(--green2);color:#b0d890;padding:2px 10px;border-radius:3px;letter-spacing:.08em}
+.app{display:flex;flex:1;min-height:0}
+.sidebar{width:290px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.sb-sec{padding:.9rem 1.1rem;border-bottom:1px solid var(--border)}
+.slbl{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#aaaaaa;margin-bottom:.6rem;display:flex;align-items:center;gap:.4rem}
+.slbl .sn{background:var(--amber);color:#f0e0b0;width:15px;height:15px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;flex-shrink:0}
+.uzone{border:1px dashed var(--border2);border-radius:5px;padding:.75rem;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative;background:var(--surface)}
+.uzone:hover{border-color:var(--amber);background:#1e1c18}
+.uzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.uzone .uico{font-size:20px;margin-bottom:.2rem}
+.uzone p{font-size:11px;color:var(--muted);line-height:1.4}
+.uzone.loaded{border-color:var(--green);background:#141a12}
+.uzone.loaded p{color:#7ab860}
+.uzone-row{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+select.inline{width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-size:12px;padding:.3rem .5rem;height:28px;font-family:Georgia,serif;margin-top:.4rem}
+select.inline:focus{outline:none;border-color:var(--amber2)}
+.chip{display:flex;align-items:center;gap:.4rem;padding:.3rem .45rem;background:var(--surface);border:1px solid var(--border);border-radius:4px;margin-bottom:.3rem}
+.chip-dot{width:18px;height:18px;border-radius:3px;border:1px solid rgba(255,255,255,.1);flex-shrink:0}
+.chip-name{font-size:12px;flex:1;color:#ffffff}
+.chip-hex{font-size:10px;color:var(--dim);font-family:monospace}
+.chip-del{background:none;border:none;color:var(--dim);cursor:pointer;font-size:15px;line-height:1;flex-shrink:0}
+.chip-del:hover{color:var(--red2)}
+.add-row{display:flex;gap:.35rem;margin-top:.4rem}
+.add-row input[type=color]{width:30px;height:30px;border:1px solid var(--border2);border-radius:4px;background:var(--surface);cursor:pointer;padding:2px;flex-shrink:0}
+.add-row input[type=text]{flex:1;background:var(--surface);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-size:12px;padding:0 .4rem;height:30px;font-family:Georgia,serif}
+.add-row input[type=text]:focus{outline:none;border-color:var(--amber2)}
+.btn-add{background:var(--surface);border:1px solid var(--border2);border-radius:4px;color:var(--muted);cursor:pointer;width:30px;height:30px;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.btn-add:hover{background:var(--border2);color:var(--text)}
+.sl{margin-bottom:.5rem}
+.sl-lbl{display:flex;justify-content:space-between;font-size:11px;color:#bbbbbb;margin-bottom:.2rem}
+.sl-lbl b{color:var(--amber2);font-weight:normal}
+input[type=range]{width:100%;accent-color:var(--amber2)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin:.3rem 0}
+.tog{position:relative;width:32px;height:18px}
+.tog input{opacity:0;width:0;height:0}
+.ttrack{position:absolute;inset:0;background:var(--border2);border-radius:20px;cursor:pointer;transition:background .2s}
+.tog input:checked+.ttrack{background:var(--green)}
+.ttrack::after{content:'';position:absolute;left:3px;top:3px;width:12px;height:12px;background:var(--text);border-radius:50%;transition:transform .2s}
+.tog input:checked+.ttrack::after{transform:translateX(14px)}
+.btn{border-radius:4px;cursor:pointer;font-family:Georgia,serif;transition:all .2s;letter-spacing:.06em;font-size:12px}
+.btn-primary{background:var(--green);border:none;color:#d0f0b0;padding:.6rem 1rem;width:100%;text-transform:uppercase}
+.btn-primary:hover:not(:disabled){background:var(--green2)}
+.btn-primary:disabled{opacity:.35;cursor:not-allowed}
+.btn-secondary{background:transparent;border:1px solid var(--border2);color:var(--muted);padding:.5rem 1rem;width:100%;text-transform:uppercase;margin-top:.35rem}
+.btn-secondary:hover:not(:disabled){border-color:var(--amber2);color:var(--text)}
+.btn-secondary:disabled{opacity:.35;cursor:not-allowed}
+.btn-sm{background:var(--surface);border:1px solid var(--border2);color:var(--muted);padding:.25rem .6rem;font-size:11px;border-radius:3px;cursor:pointer;font-family:Georgia,serif;transition:all .2s}
+.btn-sm:hover{border-color:var(--amber2);color:var(--text)}
+.btn-danger-sm{background:transparent;border:1px solid var(--red);color:var(--red2);padding:.25rem .6rem;font-size:11px;border-radius:3px;cursor:pointer;font-family:Georgia,serif;transition:all .2s}
+.btn-danger-sm:hover{background:var(--red);color:#f0c0c0}
+.btn-row{padding:.9rem 1.1rem;margin-top:auto;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:.35rem}
+.main-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--panel);flex-shrink:0;overflow-x:auto}
+.mtab{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);padding:.6rem 1rem;cursor:pointer;border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;font-family:Georgia,serif;transition:color .2s;white-space:nowrap;flex-shrink:0}
+.mtab:hover{color:var(--muted)}
+.mtab.active{color:var(--amber2);border-bottom-color:var(--amber2)}
+.mtab .cnt{background:var(--amber);color:#f0e0b0;font-size:9px;padding:1px 5px;border-radius:10px;margin-left:.3rem;vertical-align:middle}
+.tab-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.tab-pane{display:none;flex:1;overflow-y:auto;padding:1.25rem;min-height:0;flex-direction:column;gap:.9rem}
+.tab-pane.active{display:flex}
+.pane-title{font-size:12px;color:#e8b84b;letter-spacing:.06em;padding-bottom:.6rem;border-bottom:1px solid var(--border);flex-shrink:0}
+.lib-upload-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;flex-shrink:0}
+.lib-section-title{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#aaaaaa;margin-bottom:.45rem}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:.45rem}
+.lib-card{background:var(--panel);border:2px solid var(--border);border-radius:5px;overflow:hidden;position:relative}
+.lib-card img{width:100%;aspect-ratio:1;object-fit:contain;background:#0a0a08;display:block}
+.lib-card .lc-name{font-size:10px;color:var(--muted);padding:.3rem .4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-card .lc-del{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.75);border:none;color:#f0c0c0;width:18px;height:18px;border-radius:3px;cursor:pointer;font-size:12px;line-height:18px;text-align:center;display:none}
+.lib-card:hover .lc-del{display:block}
+.lib-card .lc-del:hover{background:var(--red2)}
+.lib-empty{font-size:12px;color:var(--dim);text-align:center;padding:1.5rem;grid-column:1/-1}
+.tmpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.75rem}
+.tmpl-card{background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:.75rem}
+.tmpl-name{font-size:13px;color:#ffffff;margin-bottom:.45rem}
+.tmpl-detail{font-size:10px;color:var(--dim);line-height:1.7;font-family:monospace}
+.tmpl-actions{display:flex;gap:.35rem;margin-top:.6rem}
+.tmpl-new-row{display:flex;gap:.5rem;align-items:center;margin-bottom:.75rem;flex-shrink:0}
+.tmpl-new-row input[type=text]{flex:1;background:var(--surface);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-size:12px;padding:0 .5rem;height:30px;font-family:Georgia,serif}
+.tmpl-new-row input:focus{outline:none;border-color:var(--amber2)}
+.product-builder{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;flex-shrink:0}
+.pb-col{background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:.75rem}
+.pb-col-title{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:.55rem}
+.pb-img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:.3rem;max-height:200px;overflow-y:auto}
+.pb-img{background:var(--panel);border:2px solid var(--border);border-radius:4px;overflow:hidden;cursor:pointer;transition:border-color .15s;position:relative}
+.pb-img:hover{border-color:var(--border2)}
+.pb-img.selected{border-color:var(--amber2)}
+.pb-img img{width:100%;aspect-ratio:1;object-fit:contain;background:#0a0a08;display:block}
+.pb-check{position:absolute;top:2px;right:2px;width:13px;height:13px;background:var(--amber2);border-radius:2px;display:none;align-items:center;justify-content:center;font-size:9px;color:#000;line-height:1}
+.pb-img.selected .pb-check{display:flex}
+.pb-none-label{font-size:11px;color:var(--dim);text-align:center;grid-column:1/-1;padding:.6rem}
+.pb-tmpl-row{display:flex;align-items:center;gap:.5rem;font-size:12px;color:var(--muted);flex-shrink:0}
+.pb-tmpl-row select{flex:1;background:var(--surface);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-size:12px;padding:.25rem .4rem;height:28px;font-family:Georgia,serif}
+.pb-name-row{display:flex;gap:.5rem;align-items:center;flex-shrink:0}
+.pb-name-row input[type=text]{flex:1;background:var(--surface);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-size:12px;padding:0 .5rem;height:30px;font-family:Georgia,serif}
+.pb-name-row input:focus{outline:none;border-color:var(--amber2)}
+.product-list{display:flex;flex-direction:column;gap:.4rem}
+.prod-item{display:flex;align-items:center;gap:.55rem;background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:.45rem .65rem}
+.prod-thumbs{display:flex;gap:.3rem;flex-shrink:0}
+.prod-thumb{width:34px;height:34px;border-radius:3px;border:1px solid var(--border2);background:#0a0a08;object-fit:contain}
+.prod-thumb-empty{width:34px;height:34px;border-radius:3px;border:1px dashed var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--dim)}
+.prod-info{flex:1;min-width:0}
+.prod-name{font-size:13px;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-sub{font-size:10px;color:var(--dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-actions{display:flex;gap:.35rem;flex-shrink:0}
+.cycle-bar{display:flex;align-items:center;gap:.6rem;background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:.5rem .85rem;flex-shrink:0}
+.cycle-btn{background:var(--surface);border:1px solid var(--border2);border-radius:3px;color:var(--text);cursor:pointer;font-size:12px;padding:.28rem .7rem;font-family:Georgia,serif;transition:all .2s;flex-shrink:0}
+.cycle-btn:hover:not(:disabled){border-color:var(--amber2)}
+.cycle-btn:disabled{opacity:.3;cursor:not-allowed}
+.cycle-mid{flex:1;text-align:center}
+.cycle-name{font-size:13px;color:#ffffff}
+.cycle-sub{font-size:10px;color:var(--dim);margin-top:1px}
+.cdivider{width:1px;height:22px;background:var(--border);flex-shrink:0}
+.color-dots{display:flex;gap:.3rem;flex-wrap:wrap}
+.cdot{width:20px;height:20px;border-radius:3px;border:2px solid transparent;cursor:pointer;transition:border-color .15s,transform .15s;flex-shrink:0}
+.cdot:hover{transform:scale(1.15)}
+.cdot.active{border-color:var(--amber2);transform:scale(1.12)}
+.preview-wrap{flex:1;min-height:0;display:flex;gap:1rem}
+.canvas-box{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:5px;display:flex;align-items:flex-start;justify-content:flex-start;position:relative;overflow:auto;min-height:0}
+canvas#pcanvas{display:block;width:auto;height:auto;max-width:100%}
+.canvas-empty{position:absolute;text-align:center;color:var(--dim);pointer-events:none}
+.canvas-empty .big{font-size:40px;margin-bottom:.5rem}
+.canvas-empty p{font-size:12px;line-height:1.6}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.75rem}
+.res-card{background:var(--panel);border:1px solid var(--border);border-radius:5px;overflow:hidden}
+.res-card img{width:100%;display:block}
+.res-foot{padding:.5rem .65rem;display:flex;align-items:center;gap:.4rem}
+.res-dot{width:13px;height:13px;border-radius:3px;border:1px solid rgba(255,255,255,.1);flex-shrink:0}
+.res-name{font-size:11px;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res-dl{background:none;border:1px solid var(--border2);border-radius:3px;color:var(--dim);cursor:pointer;font-size:10px;padding:2px 6px;font-family:Georgia,serif}
+.res-dl:hover{border-color:var(--amber2);color:var(--text)}
+.sh-panel{max-width:520px}
+.field{margin-bottom:.85rem}
+.field label{display:block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin-bottom:.35rem}
+.field input[type=text],.field input[type=password],.field select{width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-size:13px;padding:.4rem .65rem;height:34px;font-family:Georgia,serif}
+.field input:focus,.field select:focus{outline:none;border-color:var(--amber2)}
+.info-box{background:#0e1820;border:1px solid #1a3a50;border-radius:4px;padding:.65rem .9rem;font-size:12px;color:#60a0c0;line-height:1.7}
+.warn-box{background:#1e1800;border:1px solid #3a3000;border-radius:4px;padding:.65rem .9rem;font-size:12px;color:#c0a050;line-height:1.7}
+.guide-section h3{font-size:13px;font-weight:normal;color:var(--amber2);letter-spacing:.06em;margin-bottom:.7rem;padding-bottom:.45rem;border-bottom:1px solid var(--border);margin-top:.5rem}
+.guide-section ol{padding-left:1.4rem;display:flex;flex-direction:column;gap:.5rem;font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+.guide-section ol li strong{color:var(--amber2);font-weight:normal}
+code{font-size:11px;background:var(--panel);padding:2px 5px;border-radius:3px;color:#7ab860;font-family:monospace}
+.sh-map-row{display:flex;align-items:center;gap:.6rem;background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:.5rem .75rem;flex-shrink:0}
+.sh-map-thumb{width:40px;height:40px;border-radius:3px;border:1px solid var(--border2);background:#0a0a08;object-fit:contain;flex-shrink:0}
+.sh-map-name{font-size:12px;color:var(--text);min-width:120px;flex-shrink:0}
+.sh-map-select{flex:1;background:var(--surface);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-size:11px;padding:.25rem .4rem;height:28px;font-family:Georgia,serif;min-width:0}
+.sh-map-status{font-size:10px;padding:2px 7px;border-radius:3px;flex-shrink:0}
+.sh-map-status.matched{background:#1a3a12;color:#7ab860;border:1px solid #3a6030}
+.sh-map-status.unmatched{background:#2a1a12;color:#c07040;border:1px solid #5a3020}
+.status-strip{background:var(--panel);border-top:1px solid var(--border);padding:.45rem 1.25rem;display:flex;align-items:center;gap:.65rem;font-size:11px;color:var(--muted);flex-shrink:0}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--dim);flex-shrink:0}
+.sdot.ok{background:#7ab860}.sdot.busy{background:#c0a050;animation:pulse 1s infinite}.sdot.err{background:var(--red2)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.prog-bar{flex:1;height:3px;background:var(--border);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:var(--green);border-radius:3px;transition:width .3s;width:0}
+.prog-txt{font-size:10px;color:var(--dim);min-width:50px;text-align:right}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--panel)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Ironwood Hunting Co.</div>
+  <span class="hd">|</span>
+  <h1>Mockup Generator</h1>
+  <div class="hbadge">v2.0</div>
+</header>
+<div class="app">
+<div class="sidebar">
+  <div class="sb-sec">
+    <div class="slbl"><span class="sn">1</span>Background</div>
+    <div class="uzone" id="bg-zone"><input type="file" id="bg-input" accept="image/*"><div class="uico">&#129717;</div><p id="bg-lbl">Upload wooden plank background</p></div>
+  </div>
+  <div class="sb-sec">
+    <div class="slbl"><span class="sn">2</span>Garment Blanks (transparent PNG)</div>
+    <div class="uzone-row">
+      <div class="uzone" id="hz"><input type="file" id="h-input" accept="image/png"><div class="uico">&#129381;</div><p id="h-lbl">Hoodie</p></div>
+      <div class="uzone" id="tz"><input type="file" id="t-input" accept="image/png"><div class="uico">&#128085;</div><p id="t-lbl">T-Shirt</p></div>
+    </div>
+    <select class="inline" id="garment-sel" onchange="livePreview()"><option value="hoodie">Hoodie</option><option value="tee">T-Shirt</option></select>
+  </div>
+  <div class="sb-sec">
+    <div class="slbl"><span class="sn">3</span>Color Variants</div>
+    <div id="color-list"></div>
+    <div class="add-row">
+      <input type="color" id="nc-pick" value="#1a2d4a">
+      <input type="text" id="nc-name" placeholder="Color name">
+      <button class="btn-add" onclick="addColor()">+</button>
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="slbl"><span class="sn">4</span>Output Settings</div>
+    <div class="sl"><div class="sl-lbl"><span>Garment size</span><b id="gszv">90</b>%</div><input type="range" id="gsz" min="40" max="130" value="90" step="2" oninput="slv('gszv',this,'%');syncTmplSliders();livePreview()"></div>
+    <div class="sl"><div class="sl-lbl"><span>Vertical position</span><b id="gpv">50</b>%</div><input type="range" id="gpos" min="0" max="100" value="50" step="1" oninput="slv('gpv',this,'%');syncTmplSliders();livePreview()"></div>
+    <div class="sl"><div class="sl-lbl"><span>Recolor gamma</span><b id="gmv">0.6</b></div><input type="range" id="gm" min="3" max="12" value="6" step="1" oninput="document.getElementById('gmv').textContent=(this.value/10).toFixed(1);livePreview()"></div>
+    <div class="sl"><div class="sl-lbl"><span>Saturation boost</span><b id="sbv">100</b>%</div><input type="range" id="sb" min="60" max="150" value="100" step="5" oninput="slv('sbv',this,'%');livePreview()"></div>
+    <div class="sl"><div class="sl-lbl"><span>Shadow opacity</span><b id="shov">55</b>%</div><input type="range" id="sho" min="0" max="100" value="55" step="5" oninput="slv('shov',this,'%');livePreview()"></div>
+    <div class="sl"><div class="sl-lbl"><span>Shadow blur</span><b id="shbv">28</b>px</div><input type="range" id="shb" min="0" max="80" value="28" step="2" oninput="slv('shbv',this,'px');livePreview()"></div>
+    <div class="sl"><div class="sl-lbl"><span>Shadow offset down</span><b id="shyv">12</b>px</div><input type="range" id="shy" min="0" max="60" value="12" step="2" oninput="slv('shyv',this,'px');livePreview()"></div>
+    <div class="sl"><div class="sl-lbl"><span>Shadow offset right</span><b id="shxv">6</b>px</div><input type="range" id="shx" min="-30" max="30" value="6" step="2" oninput="slv('shxv',this,'px');livePreview()"></div>
+    <div class="toggle-row"><span>Keep Black as-is</span><label class="tog"><input type="checkbox" id="keep-black" checked><span class="ttrack"></span></label></div>
+    <select class="inline" id="out-size"><option value="1200">1200x1200 px</option><option value="2048">2048x2048 px</option><option value="800">800x800 px</option></select>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="gen-btn" onclick="generateAll()" disabled>Generate All Mockups</button>
+    <button class="btn btn-secondary" id="zip-btn" onclick="downloadZip()" disabled>Download ZIP</button>
+  </div>
+</div>
+<div class="main">
+  <div class="main-tabs">
+    <button class="mtab active" onclick="switchTab('library')">Image Library</button>
+    <button class="mtab" onclick="switchTab('templates')">Templates</button>
+    <button class="mtab" onclick="switchTab('products')">Products <span class="cnt" id="prod-cnt">0</span></button>
+    <button class="mtab" onclick="switchTab('preview')">Preview</button>
+    <button class="mtab" onclick="switchTab('results')">Results <span class="cnt" id="res-cnt">0</span></button>
+    <button class="mtab" onclick="switchTab('shopify')">Shopify</button>
+    <button class="mtab" onclick="switchTab('guide')">Guide</button>
+  </div>
+  <div class="tab-body">
+
+    <div class="tab-pane active" id="tab-library">
+      <div class="pane-title">Image Library — upload all design PNGs once, reuse them freely across any product</div>
+      <div class="lib-upload-row">
+        <div><div class="lib-section-title">Front / Chest Designs</div><div class="uzone" id="fl-zone"><input type="file" id="fl-input" accept="image/png" multiple><div class="uico">+</div><p>Add front designs<br><span style="font-size:10px;color:var(--dim)">Multiple PNGs at once</span></p></div></div>
+        <div><div class="lib-section-title">Back / Panel Designs</div><div class="uzone" id="bl-zone"><input type="file" id="bl-input" accept="image/png" multiple><div class="uico">+</div><p>Add back designs<br><span style="font-size:10px;color:var(--dim)">Multiple PNGs at once</span></p></div></div>
+      </div>
+      <div><div class="lib-section-title">Front Designs <span id="fl-count" style="color:var(--amber2)"></span></div><div class="lib-grid" id="fl-grid"><div class="lib-empty">No front designs uploaded yet</div></div></div>
+      <div><div class="lib-section-title">Back Designs <span id="bl-count" style="color:var(--amber2)"></span></div><div class="lib-grid" id="bl-grid"><div class="lib-empty">No back designs uploaded yet</div></div></div>
+    </div>
+
+    <div class="tab-pane" id="tab-templates">
+      <div class="pane-title">Templates — position your designs on the live preview, then save as a named template</div>
+      <div style="display:flex;gap:1rem;flex:1;min-height:0">
+
+        <!-- LEFT: controls -->
+        <div style="width:300px;flex-shrink:0;display:flex;flex-direction:column;gap:.75rem;overflow-y:auto">
+          <div>
+            <div class="lib-section-title" style="margin-bottom:.4rem">Preview design (front)</div>
+            <select class="inline" id="tmpl-prev-front" style="margin-top:0" onchange="tmplPreview()">
+              <option value="">-- None --</option>
+            </select>
+          </div>
+          <div>
+            <div class="lib-section-title" style="margin-bottom:.4rem">Preview design (back)</div>
+            <select class="inline" id="tmpl-prev-back" style="margin-top:0" onchange="tmplPreview()">
+              <option value="">-- None --</option>
+            </select>
+          </div>
+          <div style="background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:.75rem">
+            <div class="lib-section-title" style="margin-bottom:.6rem">Front design placement</div>
+            <div class="sl"><div class="sl-lbl"><span>X position</span><b id="fxv">50</b>%</div><input type="range" id="front-x" min="0" max="100" value="50" step="1" oninput="slv('fxv',this,'%');tmplPreview()"></div>
+            <div class="sl"><div class="sl-lbl"><span>Y position</span><b id="fyv">28</b>%</div><input type="range" id="front-y" min="0" max="100" value="28" step="1" oninput="slv('fyv',this,'%');tmplPreview()"></div>
+            <div class="sl"><div class="sl-lbl"><span>Size</span><b id="fsv">18</b>%</div><input type="range" id="front-s" min="3" max="60" value="18" step="1" oninput="slv('fsv',this,'%');tmplPreview()"></div>
+          </div>
+          <div style="background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:.75rem">
+            <div class="lib-section-title" style="margin-bottom:.6rem">Back design placement</div>
+            <div class="sl"><div class="sl-lbl"><span>X position</span><b id="bxv">75</b>%</div><input type="range" id="back-x" min="0" max="100" value="75" step="1" oninput="slv('bxv',this,'%');tmplPreview()"></div>
+            <div class="sl"><div class="sl-lbl"><span>Y position</span><b id="byv">60</b>%</div><input type="range" id="back-y" min="0" max="100" value="60" step="1" oninput="slv('byv',this,'%');tmplPreview()"></div>
+            <div class="sl"><div class="sl-lbl"><span>Size</span><b id="bsv">38</b>%</div><input type="range" id="back-s" min="3" max="80" value="38" step="1" oninput="slv('bsv',this,'%');tmplPreview()"></div>
+          </div>
+          <div style="background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:.75rem">
+            <div class="lib-section-title" style="margin-bottom:.6rem">Garment size &amp; position</div>
+            <div class="sl"><div class="sl-lbl"><span>Garment size</span><b id="tgsv">90</b>%</div><input type="range" id="tmpl-gsz" min="40" max="130" value="90" step="2" oninput="slv('tgsv',this,'%');syncGarmentSliders();tmplPreview()"></div>
+            <div class="sl"><div class="sl-lbl"><span>Vertical position</span><b id="tgpv">50</b>%</div><input type="range" id="tmpl-gpos" min="0" max="100" value="50" step="1" oninput="slv('tgpv',this,'%');syncGarmentSliders();tmplPreview()"></div>
+            <div style="font-size:10px;color:var(--dim);margin-top:.3rem;line-height:1.5">These are saved with the template so designs always stay aligned to the garment.</div>
+          </div>
+          <div style="display:flex;gap:.5rem;flex-shrink:0">
+            <input type="text" id="tmpl-name-input" placeholder="Template name..." style="flex:1;background:var(--surface);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-size:12px;padding:0 .5rem;height:30px;font-family:Georgia,serif">
+            <button class="btn btn-sm" onclick="saveTemplate()">Save</button>
+          </div>
+          <div class="tmpl-grid" id="tmpl-grid" style="flex-shrink:0"></div>
+        </div>
+
+        <!-- RIGHT: live canvas -->
+        <div style="flex:1;display:flex;flex-direction:column;gap:.5rem;min-width:0">
+          <div class="lib-section-title">Live preview — drag sliders to position</div>
+          <div class="canvas-box" style="flex:1;min-height:300px">
+            <canvas id="tmpl-canvas"></canvas>
+            <div class="canvas-empty" id="tmpl-canvas-empty">
+              <div class="big">&#127919;</div>
+              <p>Upload background + garment blank<br>in the sidebar to see placement</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tab-pane" id="tab-products">
+      <div class="pane-title">Products — pick a front, a back, and a template for each product, then add it to the list</div>
+      <div class="product-builder">
+        <div class="pb-col"><div class="pb-col-title">Front design <span style="color:var(--dim)">(optional)</span></div><div class="pb-img-grid" id="pb-fronts"></div></div>
+        <div class="pb-col"><div class="pb-col-title">Back design <span style="color:var(--dim)">(optional)</span></div><div class="pb-img-grid" id="pb-backs"></div></div>
+      </div>
+      <div class="pb-tmpl-row"><span style="font-size:11px;color:var(--dim);flex-shrink:0">Template:</span><select id="pb-tmpl-sel"><option value="">-- No template (use current sliders) --</option></select></div>
+      <div class="pb-name-row">
+        <input type="text" id="pb-name" placeholder="Product name (e.g. Buck Badge Hoodie)">
+        <button class="btn btn-sm" onclick="addProduct()">+ Add Product</button>
+        <button class="btn btn-sm" onclick="clearPbSel()">Clear</button>
+      </div>
+      <div style="flex-shrink:0">
+        <div style="display:flex;align-items:center;margin-bottom:.5rem">
+          <div class="lib-section-title" style="margin-bottom:0;flex:1">Product list <span id="prod-list-count" style="color:var(--amber2)"></span></div>
+          <button class="btn btn-danger-sm" onclick="clearAllProducts()">Clear All</button>
+        </div>
+        <div class="product-list" id="product-list"><div style="font-size:12px;color:var(--dim);text-align:center;padding:1.5rem">No products added yet</div></div>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="tab-preview">
+      <div class="cycle-bar">
+        <button class="cycle-btn" id="prev-btn" onclick="cycleProd(-1)" disabled>&#8592; Prev</button>
+        <div class="cycle-mid"><div class="cycle-name" id="cyc-name">No products yet</div><div class="cycle-sub" id="cyc-sub">Add products in the Products tab</div></div>
+        <button class="cycle-btn" id="next-btn" onclick="cycleProd(1)" disabled>Next &#8594;</button>
+        <div class="cdivider"></div>
+        <div class="color-dots" id="color-dots"></div>
+      </div>
+      <div class="preview-wrap">
+        <div class="canvas-box" id="canvas-box">
+          <canvas id="pcanvas"></canvas>
+          <div class="canvas-empty" id="canvas-empty"><div class="big">&#129420;</div><p>Upload background + garment blank,<br>add products to preview</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="tab-results">
+      <div class="results-grid" id="results-grid"><div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--dim);font-size:13px">Hit Generate All Mockups to begin. Results appear here.</div></div>
+    </div>
+
+    <div class="tab-pane" id="tab-shopify">
+      <div style="display:grid;grid-template-columns:320px 1fr;gap:1rem;flex:1;min-height:0">
+
+        <!-- LEFT: connection -->
+        <div style="display:flex;flex-direction:column;gap:.75rem;overflow-y:auto">
+          <div style="background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:.85rem">
+            <div class="lib-section-title" style="margin-bottom:.6rem">Step 1 — Connect Store</div>
+            <div class="field"><label>Store domain</label><input type="text" id="sh-domain" placeholder="yourstore.myshopify.com" oninput="saveState()"></div>
+            <div class="field"><label>Admin API token</label><input type="password" id="sh-token" placeholder="shpat_xxxxxxxxxxxx"></div>
+            <div class="field">
+              <label>Proxy URL <span style="color:var(--dim);font-size:9px;letter-spacing:0;text-transform:none">(optional — needed if CORS errors occur)</span></label>
+              <input type="text" id="sh-proxy" placeholder="https://yoursite.com/shopify-proxy.php" oninput="saveState()">
+            </div>
+            <button class="btn btn-primary" onclick="connectShopify()" id="connect-btn">Connect &amp; Fetch Products</button>
+            <div id="connect-status" style="font-size:11px;color:var(--muted);margin-top:.5rem;line-height:1.5"></div>
+          </div>
+
+          <div style="background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:.85rem">
+            <div class="lib-section-title" style="margin-bottom:.6rem">Step 2 — Upload Mode</div>
+            <div class="field"><label>Image assigned to</label>
+              <select id="sh-mode"><option value="variant">Variant (color swatch shows correct image)</option><option value="product">Product gallery</option></select>
+            </div>
+            <button class="btn btn-primary" id="upload-btn" onclick="uploadMockups()" disabled>Upload Mapped Mockups</button>
+            <div id="upload-log" style="display:none;font-size:11px;color:var(--muted);line-height:1.7;font-family:monospace;background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:.6rem;max-height:160px;overflow-y:auto;margin-top:.6rem"></div>
+          </div>
+
+          <div style="background:var(--panel);border:1px solid var(--border);border-radius:5px;padding:.85rem">
+            <div class="lib-section-title" style="margin-bottom:.6rem">Session Backup</div>
+            <button class="btn btn-sm" style="width:100%;margin-bottom:.35rem" onclick="exportSession()">&#8595; Export Session (.json)</button>
+            <button class="btn btn-sm" style="width:100%" onclick="importSession()">&#8593; Import Session (.json)</button>
+            <div style="font-size:10px;color:var(--dim);margin-top:.5rem;line-height:1.5">Export saves your entire session — library images, templates, products and colors — as a single file you can restore any time.</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: product mapping -->
+        <div style="display:flex;flex-direction:column;gap:.6rem;min-width:0">
+          <div style="display:flex;align-items:center;gap:.6rem;flex-shrink:0">
+            <div class="lib-section-title" style="margin-bottom:0;flex:1">Step 3 — Map Mockups to Shopify Products</div>
+            <button class="btn btn-sm" onclick="autoMatch()">Auto-Match Names</button>
+            <button class="btn btn-sm" onclick="clearMapping()">Clear All</button>
+          </div>
+          <div style="font-size:11px;color:var(--dim)">For each generated product, select the matching Shopify product. Variants are matched by color name automatically.</div>
+          <div id="sh-mapping" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.4rem">
+            <div style="font-size:12px;color:var(--dim);text-align:center;padding:2rem">Connect to your store first, then generate mockups to see the mapping.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tab-pane" id="tab-guide">
+      <div class="guide-section" style="max-width:560px">
+        <h3>Step-by-Step Workflow</h3>
+        <ol>
+          <li>Upload your <strong>wooden background</strong> and <strong>transparent garment blanks</strong> (black hoodie + tee PNGs with background removed) in the sidebar</li>
+          <li>Go to <strong>Image Library</strong> and upload ALL your front logo PNGs and back panel PNGs in one batch each. They live here permanently and can be reused in any product.</li>
+          <li>Go to <strong>Templates</strong>. Use the front and back placement sliders to position a design correctly on the garment, then click Save. Create as many templates as you need (e.g. one for hoodies, one for tees, one for large back prints).</li>
+          <li>Go to <strong>Products</strong>. For each product: click a front design, click a back design, choose a template, give it a name, click Add Product. The same front logo can be reused across many products without re-uploading.</li>
+          <li>Go to <strong>Preview</strong> and use the arrow buttons (or keyboard arrow keys) to cycle through every product. Click any color dot to switch colors. Spot-check placement across a few products before generating.</li>
+          <li>Hit <strong>Generate All Mockups</strong> in the sidebar. Every product times every color is processed. The ZIP is organized in folders by product name.</li>
+        </ol>
+        <h3>Shopify Custom App Setup</h3>
+        <ol>
+          <li>Shopify Admin &rarr; <strong>Settings &rarr; Apps and sales channels</strong></li>
+          <li>Click <strong>Develop apps</strong> (enable developer mode if prompted)</li>
+          <li>Click <strong>Create an app</strong> &rarr; name it Ironwood Mockup Uploader</li>
+          <li>Configure Admin API scopes &rarr; enable <code>write_products</code> and <code>read_products</code></li>
+          <li>Save &rarr; API credentials &rarr; Install app &rarr; copy the Admin API access token</li>
+        </ol>
+        <h3>Mapping CSV Format</h3>
+        <code style="display:block;padding:.75rem;line-height:2;background:var(--panel);border:1px solid var(--border);border-radius:4px">filename,product_id,variant_id,color_name<br>buck_badge_navy.jpg,8234567890,46789012345,Navy</code>
+        <div class="info-box" style="margin-top:.75rem">Tip: export all garment blanks at the same canvas size (e.g. 3000x3000px) so designs land in the same relative position across all products.</div>
+      </div>
+    </div>
+
+  </div>
+  <div class="status-strip">
+    <div class="sdot" id="sdot"></div>
+    <span id="stxt">Ready</span>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+    <span class="prog-txt" id="prog-txt"></span>
+  </div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+
+// ════════════════════════════════════════════════════════════
+// INDEXEDDB — stores library images (too large for localStorage)
+// ════════════════════════════════════════════════════════════
+const IDB = {
+  _db: null,
+  async open() {
+    if (this._db) return this._db;
+    return new Promise((res, rej) => {
+      const req = indexedDB.open('ironwood_v1', 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains('images'))
+          db.createObjectStore('images', {keyPath: 'id'});
+      };
+      req.onsuccess = e => { this._db = e.target.result; res(this._db); };
+      req.onerror = () => rej(req.error);
+    });
+  },
+  async put(record) {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const tx = db.transaction('images', 'readwrite');
+      tx.objectStore('images').put(record);
+      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+    });
+  },
+  async del(id) {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const tx = db.transaction('images', 'readwrite');
+      tx.objectStore('images').delete(id);
+      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+    });
+  },
+  async getAll() {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const tx = db.transaction('images', 'readonly');
+      const req = tx.objectStore('images').getAll();
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+  },
+  async clear() {
+    const db = await this.open();
+    return new Promise((res, rej) => {
+      const tx = db.transaction('images', 'readwrite');
+      tx.objectStore('images').clear();
+      tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+    });
+  }
+};
+
+// ════════════════════════════════════════════════════════════
+// PERSISTENCE — save/load state
+// ════════════════════════════════════════════════════════════
+function saveState() {
+  try {
+    localStorage.setItem('ironwood_state', JSON.stringify({
+      colors, templates, products,
+      shopifyDomain: document.getElementById('sh-domain')?.value || '',
+      proxyUrl: document.getElementById('sh-proxy')?.value || '',
+      version: 2
+    }));
+  } catch(e) { console.warn('Save failed:', e); }
+}
+
+async function loadState() {
+  // Step 1: restore non-image state from localStorage (always works)
+  try {
+    const raw = localStorage.getItem('ironwood_state');
+    if (raw) {
+      const s = JSON.parse(raw);
+      if (s.colors && s.colors.length) colors = s.colors;
+      if (s.templates && s.templates.length) templates = s.templates;
+      if (s.products && s.products.length) products = s.products;
+      setTimeout(()=>{
+        try {
+          if (s.shopifyDomain) document.getElementById('sh-domain').value = s.shopifyDomain;
+          if (s.proxyUrl) document.getElementById('sh-proxy').value = s.proxyUrl;
+        } catch(e){}
+      }, 100);
+    }
+  } catch(e) { console.warn('localStorage restore failed:', e); }
+
+  // Step 2: restore images from IndexedDB (may not work on file://)
+  try {
+    const imgs = await IDB.getAll();
+    if (imgs && imgs.length) {
+      lib.fronts = []; lib.backs = [];
+      for (const rec of imgs) {
+        try {
+          const img = new Image();
+          await new Promise((res,rej) => { img.onload=res; img.onerror=rej; img.src=rec.dataUrl; });
+          const entry = {id:rec.id, name:rec.name, img};
+          if (rec.side==='front') lib.fronts.push(entry);
+          else lib.backs.push(entry);
+        } catch(e) { console.warn('Skipping image:', rec.name, e); }
+      }
+      setStatus('Session restored — '+lib.fronts.length+' fronts, '+lib.backs.length+' backs in library','ok');
+    }
+  } catch(e) {
+    console.warn('IndexedDB restore failed (normal on file://):', e);
+    setStatus('Ready — open via a web server to enable image persistence','');
+  }
+}
+
+async function exportSession() {
+  const imgs = await IDB.getAll();
+  const blob = new Blob([JSON.stringify({colors, templates, products, images: imgs, version: 2})], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'ironwood_session.json'; a.click();
+  setStatus('Session exported', 'ok');
+}
+
+async function importSession() {
+  const input = document.createElement('input'); input.type = 'file'; input.accept = '.json';
+  input.onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const text = await f.text();
+    const s = JSON.parse(text);
+    if (s.colors) colors = s.colors;
+    if (s.templates) templates = s.templates;
+    if (s.products) products = s.products;
+    // Restore images
+    await IDB.clear();
+    lib.fronts = []; lib.backs = [];
+    for (const rec of (s.images || [])) {
+      await IDB.put(rec);
+      const img = new Image();
+      await new Promise(r => { img.onload = r; img.src = rec.dataUrl; });
+      const entry = {id: rec.id, name: rec.name, img};
+      if (rec.side === 'front') lib.fronts.push(entry);
+      else lib.backs.push(entry);
+    }
+    saveState();
+    renderColors(); renderTemplates(); updateTmplSel(); updateTmplDesignSelects();
+    updatePbGrids(); renderProdList(); updateCycleBar(); renderLib();
+    setStatus('Session imported successfully', 'ok');
+  };
+  input.click();
+}
+
+const uid=()=>Math.random().toString(36).slice(2,9);
+function slv(id,el,suf){document.getElementById(id).textContent=el.value+(suf||'')}
+function setStatus(txt,state){document.getElementById('stxt').textContent=txt;document.getElementById('sdot').className='sdot'+(state?' '+state:'')}
+function setProgress(pct){document.getElementById('prog-fill').style.width=pct+'%';document.getElementById('prog-txt').textContent=pct>0&&pct<100?Math.round(pct)+'%':pct===100?'Done':''}
+function getGarment(){return document.getElementById('garment-sel').value==='hoodie'?hoodieImg:teeImg}
+function loadImg(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=e=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=e.target.result};r.onerror=rej;r.readAsDataURL(file)})}
+function hexRgb(hex){return{r:parseInt(hex.slice(1,3),16),g:parseInt(hex.slice(3,5),16),b:parseInt(hex.slice(5,7),16)}}
+
+let bgImg=null,hoodieImg=null,teeImg=null;
+let lib={fronts:[],backs:[]};
+let templates=[{id:'t_default',name:'Standard Hoodie',frontX:50,frontY:28,frontS:18,backX:75,backY:60,backS:38,garmentSize:90,garmentPos:50}];
+let products=[];
+let colors=[{hex:'#1a2d4a',name:'Navy'},{hex:'#2d4a28',name:'Forest Green'},{hex:'#3a3a3a',name:'Charcoal'},{hex:'#8a1a1a',name:'Burgundy'},{hex:'#1a1a1a',name:'Black'},{hex:'#c8b89a',name:'Sand'}];
+let pvProdIdx=0,pvColIdx=0;
+let processedBlobs=[],csvMap=[];
+let pbFrontId=null,pbBackId=null;
+
+function setupUpload(inp,zone,lbl,cb){
+  document.getElementById(inp).addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    document.getElementById(lbl).textContent='Loading...';
+    try{const img=await loadImg(f);cb(img);document.getElementById(zone).classList.add('loaded');document.getElementById(lbl).textContent='OK '+f.name}
+    catch{document.getElementById(lbl).textContent='Error'}
+    checkReady();livePreview();
+  });
+}
+setupUpload('bg-input','bg-zone','bg-lbl',img=>{bgImg=img});
+setupUpload('h-input','hz','h-lbl',img=>{hoodieImg=img});
+setupUpload('t-input','tz','t-lbl',img=>{teeImg=img});
+
+document.getElementById('fl-input').addEventListener('change',async e=>{
+  for(const f of e.target.files){
+    if(lib.fronts.find(x=>x.name===f.name.replace(/\.[^.]+$/,'')))continue;
+    const img=await loadImg(f);const id=uid();const name=f.name.replace(/\.[^.]+$/,'');
+    const dataUrl=img.src;
+    lib.fronts.push({id,name,img});
+    await IDB.put({id,name,side:'front',dataUrl});
+  }
+  renderLib();updatePbGrids();updateTmplDesignSelects();checkReady();saveState();e.target.value='';
+});
+document.getElementById('bl-input').addEventListener('change',async e=>{
+  for(const f of e.target.files){
+    if(lib.backs.find(x=>x.name===f.name.replace(/\.[^.]+$/,'')))continue;
+    const img=await loadImg(f);const id=uid();const name=f.name.replace(/\.[^.]+$/,'');
+    const dataUrl=img.src;
+    lib.backs.push({id,name,img});
+    await IDB.put({id,name,side:'back',dataUrl});
+  }
+  renderLib();updatePbGrids();updateTmplDesignSelects();checkReady();saveState();e.target.value='';
+});
+
+function renderLib(){
+  const render=(arr,gridId,countId,side)=>{
+    document.getElementById(countId).textContent=arr.length?'('+arr.length+')':'';
+    document.getElementById(gridId).innerHTML=arr.length
+      ?arr.map(d=>'<div class="lib-card"><img src="'+d.img.src+'" title="'+d.name+'"><div class="lc-name">'+d.name+'</div><button class="lc-del" onclick="delLib(\''+side+'\',\''+d.id+'\')">x</button></div>').join('')
+      :'<div class="lib-empty">None uploaded yet</div>';
+  };
+  render(lib.fronts,'fl-grid','fl-count','fronts');
+  render(lib.backs,'bl-grid','bl-count','backs');
+}
+function delLib(side,id){lib[side]=lib[side].filter(x=>x.id!==id);IDB.del(id);renderLib();updatePbGrids();saveState()}
+
+function saveTemplate(){
+  const name=document.getElementById('tmpl-name-input').value.trim()||'Template '+(templates.length+1);
+  templates.push({id:uid(),name,frontX:+v('front-x'),frontY:+v('front-y'),frontS:+v('front-s'),backX:+v('back-x'),backY:+v('back-y'),backS:+v('back-s'),garmentSize:+v('tmpl-gsz'),garmentPos:+v('tmpl-gpos')});
+  document.getElementById('tmpl-name-input').value='';
+  renderTemplates();updateTmplSel();saveState();setStatus('Saved: '+name,'ok');
+}
+function v(id){return document.getElementById(id).value}
+function loadTemplate(id){
+  const t=templates.find(x=>x.id===id);if(!t)return;
+  const set=(el,vEl,val,suf)=>{document.getElementById(el).value=val;document.getElementById(vEl).textContent=val+(suf||'%')};
+  set('front-x','fxv',t.frontX);set('front-y','fyv',t.frontY);set('front-s','fsv',t.frontS);
+  set('back-x','bxv',t.backX);set('back-y','byv',t.backY);set('back-s','bsv',t.backS);
+  // Restore garment size/pos — both template tab and sidebar sliders
+  const gs=t.garmentSize||90,gp=t.garmentPos||50;
+  set('tmpl-gsz','tgsv',gs);set('tmpl-gpos','tgpv',gp);
+  set('gsz','gszv',gs);set('gpos','gpv',gp);
+  tmplPreview();livePreview();setStatus('Loaded: '+t.name,'ok');
+}
+function deleteTemplate(id){if(!confirm('Delete this template?'))return;templates=templates.filter(x=>x.id!==id);renderTemplates();updateTmplSel();saveState()}
+function renderTemplates(){
+  document.getElementById('tmpl-grid').innerHTML=templates.map(t=>
+    '<div class="tmpl-card"><div class="tmpl-name">'+t.name+'</div><div class="tmpl-detail">Front: X'+t.frontX+' Y'+t.frontY+' S'+t.frontS+'<br>Back: X'+t.backX+' Y'+t.backY+' S'+t.backS+'</div><div class="tmpl-actions"><button class="btn btn-sm" onclick="loadTemplate(\''+t.id+'\')">Load</button><button class="btn btn-danger-sm" onclick="deleteTemplate(\''+t.id+'\')">Delete</button></div></div>'
+  ).join('')||'<div style="font-size:12px;color:var(--dim)">No templates yet. Adjust sliders above and save.</div>';
+}
+function updateTmplDesignSelects(){
+  // Populate the front/back preview dropdowns on the Templates tab
+  const tf=document.getElementById('tmpl-prev-front');
+  const tb=document.getElementById('tmpl-prev-back');
+  const savedF=tf.value, savedB=tb.value;
+  tf.innerHTML='<option value="">-- None --</option>'+lib.fronts.map(d=>'<option value="'+d.id+'">'+d.name+'</option>').join('');
+  tb.innerHTML='<option value="">-- None --</option>'+lib.backs.map(d=>'<option value="'+d.id+'">'+d.name+'</option>').join('');
+  // Restore selections if still valid
+  if(savedF&&lib.fronts.find(x=>x.id===savedF))tf.value=savedF;
+  if(savedB&&lib.backs.find(x=>x.id===savedB))tb.value=savedB;
+}
+
+function syncGarmentSliders(){
+  // Keep sidebar garment sliders in sync with template tab sliders
+  const sz=document.getElementById('tmpl-gsz').value;
+  const pos=document.getElementById('tmpl-gpos').value;
+  document.getElementById('gsz').value=sz;document.getElementById('gszv').textContent=sz+'%';
+  document.getElementById('gpos').value=pos;document.getElementById('gpv').textContent=pos+'%';
+}
+function syncTmplSliders(){
+  // Keep template tab sliders in sync with sidebar (when user changes sidebar)
+  const sz=document.getElementById('gsz').value;
+  const pos=document.getElementById('gpos').value;
+  document.getElementById('tmpl-gsz').value=sz;document.getElementById('tgsv').textContent=sz+'%';
+  document.getElementById('tmpl-gpos').value=pos;document.getElementById('tgpv').textContent=pos+'%';
+}
+let tmplDebounce=null;
+function tmplPreview(){
+  clearTimeout(tmplDebounce);
+  tmplDebounce=setTimeout(()=>{
+    const g=getGarment();
+    const canvas=document.getElementById('tmpl-canvas');
+    if(!g){return}
+    document.getElementById('tmpl-canvas-empty').style.display='none';
+    // Render at container width so canvas never overflows
+    const box=canvas.parentElement;
+    const renderSize=Math.max(300,Math.min(box.clientWidth-4||600,900));
+    const saved=v('out-size');
+    document.getElementById('out-size').value=String(renderSize);
+    const fId=document.getElementById('tmpl-prev-front').value;
+    const bId=document.getElementById('tmpl-prev-back').value;
+    const fImg=fId?lib.fronts.find(x=>x.id===fId)?.img:null;
+    const bImg=bId?lib.backs.find(x=>x.id===bId)?.img:null;
+    const col=colors[pvColIdx]||{hex:'#3a3a3a',name:'Preview'};
+    drawComposite(canvas,col.hex,col.name,fImg,bImg,null);
+    document.getElementById('out-size').value=saved;
+    // Make canvas fill container width via CSS
+    canvas.style.width=renderSize+'px';
+    canvas.style.height=renderSize+'px';
+    canvas.style.maxWidth='100%';
+  },40);
+}
+
+function updateTmplSel(){
+  const sel=document.getElementById('pb-tmpl-sel');const cur=sel.value;
+  sel.innerHTML='<option value="">-- No template (use current sliders) --</option>'+templates.map(t=>'<option value="'+t.id+'">'+t.name+'</option>').join('');
+  if(cur)sel.value=cur;
+}
+
+function updatePbGrids(){
+  const noneCard=(side,selected)=>'<div class="pb-img'+(selected?' selected':'')+'" onclick="pbSel(\''+side+'\',null)"><div style="width:100%;aspect-ratio:1;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--dim)">None</div><div class="pb-check">&#10003;</div></div>';
+  document.getElementById('pb-fronts').innerHTML=
+    noneCard('front',pbFrontId===null)+
+    (lib.fronts.length?lib.fronts.map(d=>'<div class="pb-img'+(d.id===pbFrontId?' selected':'')+'" onclick="pbSel(\'front\',\''+d.id+'\')"><img src="'+d.img.src+'" title="'+d.name+'"><div class="pb-check">&#10003;</div></div>').join(''):'<div class="pb-none-label">Add fronts to library first</div>');
+  document.getElementById('pb-backs').innerHTML=
+    noneCard('back',pbBackId===null)+
+    (lib.backs.length?lib.backs.map(d=>'<div class="pb-img'+(d.id===pbBackId?' selected':'')+'" onclick="pbSel(\'back\',\''+d.id+'\')"><img src="'+d.img.src+'" title="'+d.name+'"><div class="pb-check">&#10003;</div></div>').join(''):'<div class="pb-none-label">Add backs to library first</div>');
+}
+function pbSel(side,id){
+  if(side==='front'){pbFrontId=id;if(id&&!document.getElementById('pb-name').value){const item=lib.fronts.find(x=>x.id===id);if(item)document.getElementById('pb-name').value=item.name;}}
+  else{pbBackId=id;if(id&&!document.getElementById('pb-name').value){const item=lib.backs.find(x=>x.id===id);if(item)document.getElementById('pb-name').value=item.name;}}
+  updatePbGrids();
+  livePreviewWith(pbFrontId?lib.fronts.find(x=>x.id===pbFrontId)?.img:null,pbBackId?lib.backs.find(x=>x.id===pbBackId)?.img:null,null);
+}
+function addProduct(){
+  const name=document.getElementById('pb-name').value.trim();
+  if(!name){alert('Give this product a name.');return}
+  if(pbFrontId===null&&pbBackId===null){alert('Select at least a front or back design.');return}
+  const tmplId=document.getElementById('pb-tmpl-sel').value||null;
+  products.push({id:uid(),name,frontId:pbFrontId,backId:pbBackId,templateId:tmplId});
+  renderProdList();updateCycleBar();checkReady();
+  document.getElementById('pb-name').value='';pbFrontId=null;pbBackId=null;updatePbGrids();
+  saveState();setStatus('Added: '+name+' ('+products.length+' total)','ok');
+}
+function clearPbSel(){pbFrontId=null;pbBackId=null;document.getElementById('pb-name').value='';updatePbGrids()}
+function deleteProduct(id){products=products.filter(x=>x.id!==id);if(pvProdIdx>=products.length)pvProdIdx=Math.max(0,products.length-1);renderProdList();updateCycleBar();checkReady();saveState()}
+function clearAllProducts(){if(!products.length)return;if(!confirm('Delete all '+products.length+' products?'))return;products=[];pvProdIdx=0;renderProdList();updateCycleBar();checkReady();saveState()}
+function renderProdList(){
+  document.getElementById('prod-cnt').textContent=products.length||'0';
+  document.getElementById('prod-list-count').textContent=products.length?'('+products.length+')':'';
+  const el=document.getElementById('product-list');
+  if(!products.length){el.innerHTML='<div style="font-size:12px;color:var(--dim);text-align:center;padding:1.5rem">No products added yet</div>';return}
+  el.innerHTML=products.map((p,i)=>{
+    const f=p.frontId?lib.fronts.find(x=>x.id===p.frontId):null;
+    const b=p.backId?lib.backs.find(x=>x.id===p.backId):null;
+    const t=p.templateId?templates.find(x=>x.id===p.templateId):null;
+    return '<div class="prod-item">'
+      +'<div class="prod-thumbs">'+(f?'<img class="prod-thumb" src="'+f.img.src+'">':`<div class="prod-thumb-empty">F</div>`)+(b?'<img class="prod-thumb" src="'+b.img.src+'">':`<div class="prod-thumb-empty">B</div>`)+'</div>'
+      +'<div class="prod-info"><div class="prod-name">'+p.name+'</div><div class="prod-sub">'+(t?t.name:'No template')+' / '+(f?f.name:'no front')+' / '+(b?b.name:'no back')+'</div></div>'
+      +'<div class="prod-actions"><button class="btn btn-sm" onclick="previewProd('+i+')">Preview</button><button class="btn btn-danger-sm" onclick="deleteProduct(\''+p.id+'\')">X</button></div>'
+      +'</div>';
+  }).join('');
+}
+
+function renderColors(){
+  document.getElementById('color-list').innerHTML=colors.map((c,i)=>'<div class="chip"><div class="chip-dot" style="background:'+c.hex+'"></div><span class="chip-name">'+c.name+'</span><span class="chip-hex">'+c.hex+'</span><button class="chip-del" onclick="removeColor('+i+')">x</button></div>').join('');
+  renderColorDots();checkReady();
+}
+function addColor(){const hex=document.getElementById('nc-pick').value;const name=document.getElementById('nc-name').value.trim()||'Color '+(colors.length+1);colors.push({hex,name});document.getElementById('nc-name').value='';renderColors();saveState()}
+function removeColor(i){colors.splice(i,1);if(pvColIdx>=colors.length)pvColIdx=Math.max(0,colors.length-1);renderColors();saveState()}
+function renderColorDots(){document.getElementById('color-dots').innerHTML=colors.map((c,i)=>'<div class="cdot'+(i===pvColIdx?' active':'')+'" style="background:'+c.hex+'" title="'+c.name+'" onclick="selColor('+i+')"></div>').join('')}
+function selColor(i){pvColIdx=i;renderColorDots();livePreview()}
+
+function getPlacement(prod){
+  const t=prod?.templateId?templates.find(x=>x.id===prod.templateId):null;
+  return{
+    frontX:t?t.frontX:+v('front-x'),frontY:t?t.frontY:+v('front-y'),frontS:t?t.frontS:+v('front-s'),
+    backX:t?t.backX:+v('back-x'),backY:t?t.backY:+v('back-y'),backS:t?t.backS:+v('back-s'),
+    garmentSize:t&&t.garmentSize!=null?t.garmentSize:+v('gsz'),
+    garmentPos:t&&t.garmentPos!=null?t.garmentPos:+v('gpos'),
+  };
+}
+
+function recolorGarment(g,hex){
+  const tc=hexRgb(hex);const gamma=parseFloat(v('gm'))/10;const sat=parseInt(v('sb'))/100;
+  const W=g.naturalWidth||g.width,H=g.naturalHeight||g.height;
+  const oc=document.createElement('canvas');oc.width=W;oc.height=H;
+  const ctx=oc.getContext('2d');ctx.drawImage(g,0,0);
+  const id=ctx.getImageData(0,0,W,H);const d=id.data;
+  let mx=1;for(let i=0;i<d.length;i+=4){if(d[i+3]<10)continue;const l=.299*d[i]+.587*d[i+1]+.114*d[i+2];if(l>mx)mx=l}
+  for(let i=0;i<d.length;i+=4){
+    if(d[i+3]<10)continue;
+    const l=(.299*d[i]+.587*d[i+1]+.114*d[i+2])/mx;
+    const t=Math.pow(Math.max(0,Math.min(1,l)),gamma);const gr=t*255;
+    d[i]=Math.round(Math.max(0,Math.min(255,tc.r*t*sat+gr*(1-sat))));
+    d[i+1]=Math.round(Math.max(0,Math.min(255,tc.g*t*sat+gr*(1-sat))));
+    d[i+2]=Math.round(Math.max(0,Math.min(255,tc.b*t*sat+gr*(1-sat))));
+  }
+  ctx.putImageData(id,0,0);return oc;
+}
+
+function drawComposite(canvas,colorHex,colorName,frontImg,backImg,prod){
+  const pl=getPlacement(prod);
+  const S=parseInt(v('out-size'))||1200;canvas.width=S;canvas.height=S;
+  const ctx=canvas.getContext('2d');
+  if(bgImg){const sc=Math.max(S/bgImg.naturalWidth,S/bgImg.naturalHeight);const bw=bgImg.naturalWidth*sc,bh=bgImg.naturalHeight*sc;ctx.drawImage(bgImg,(S-bw)/2,(S-bh)/2,bw,bh)}
+  else{ctx.fillStyle='#2a2520';ctx.fillRect(0,0,S,S)}
+  const g=getGarment();if(!g)return;
+  const isBlack=colorName.toLowerCase()==='black'&&document.getElementById('keep-black').checked;
+  const gc=isBlack?(()=>{const c=document.createElement('canvas');c.width=g.naturalWidth;c.height=g.naturalHeight;c.getContext('2d').drawImage(g,0,0);return c})():recolorGarment(g,colorHex);
+  const gW=gc.width,gH=gc.height,gSz=(pl?pl.garmentSize:parseInt(v('gsz')))/100,gPos=(pl?pl.garmentPos:parseInt(v('gpos')))/100;
+  const gsc=Math.min(S/gW,S/gH)*gSz,gw=gW*gsc,gh=gH*gsc,gx=(S-gw)/2,gy=(S-gh)*gPos;
+  const shOp=parseInt(v('sho'))/100,shB=parseInt(v('shb'))*(S/600),shOX=parseInt(v('shx'))*(S/600),shOY=parseInt(v('shy'))*(S/600);
+  if(shOp>0&&shB>0){
+    const sc2=document.createElement('canvas');sc2.width=S;sc2.height=S;const sx=sc2.getContext('2d');
+    sx.drawImage(gc,gx+shOX,gy+shOY,gw,gh);const sd=sx.getImageData(0,0,S,S);const dd=sd.data;
+    for(let i=0;i<dd.length;i+=4){if(dd[i+3]>5){dd[i]=0;dd[i+1]=0;dd[i+2]=0;dd[i+3]=Math.round(dd[i+3]*shOp)}}
+    sx.putImageData(sd,0,0);const bc=document.createElement('canvas');bc.width=S;bc.height=S;
+    const bx=bc.getContext('2d');bx.filter='blur('+shB+'px)';bx.drawImage(sc2,0,0);ctx.drawImage(bc,0,0);
+  }
+  ctx.drawImage(gc,gx,gy,gw,gh);
+  if(frontImg){const fw=S*(pl.frontS/100),fh=fw*(frontImg.naturalHeight/frontImg.naturalWidth);ctx.drawImage(frontImg,S*(pl.frontX/100)-fw/2,S*(pl.frontY/100)-fh/2,fw,fh)}
+  if(backImg){const bw2=S*(pl.backS/100),bh2=bw2*(backImg.naturalHeight/backImg.naturalWidth);ctx.drawImage(backImg,S*(pl.backX/100)-bw2/2,S*(pl.backY/100)-bh2/2,bw2,bh2)}
+}
+
+let pvDebounce=null;
+function livePreview(){clearTimeout(pvDebounce);pvDebounce=setTimeout(()=>{const g=getGarment();if(!g)return;const p=products[pvProdIdx]||null;livePreviewWith(p?.frontId?lib.fronts.find(x=>x.id===p.frontId)?.img:null,p?.backId?lib.backs.find(x=>x.id===p.backId)?.img:null,p)},60)}
+function livePreviewWith(fImg,bImg,prod){
+  const g=getGarment();if(!g)return;
+  document.getElementById('canvas-empty').style.display='none';
+  const canvas=document.getElementById('pcanvas');
+  const box=canvas.parentElement;
+  // Use container width for render size, keep square aspect ratio
+  const size=Math.max(300,Math.min(box.clientWidth-4||600,900));
+  const saved=v('out-size');
+  document.getElementById('out-size').value=String(size);
+  const col=colors[pvColIdx]||{hex:'#3a3a3a',name:'Preview'};
+  drawComposite(canvas,col.hex,col.name,fImg,bImg,prod);
+  document.getElementById('out-size').value=saved;
+  // Let canvas display at its natural rendered size, never stretch
+  canvas.style.width=size+'px';
+  canvas.style.height=size+'px';
+  canvas.style.maxWidth='100%';
+}
+
+function updateCycleBar(){
+  const has=products.length>0;
+  document.getElementById('prev-btn').disabled=!has;document.getElementById('next-btn').disabled=!has;
+  if(has){const p=products[pvProdIdx];document.getElementById('cyc-name').textContent=p.name;document.getElementById('cyc-sub').textContent=(pvProdIdx+1)+' of '+products.length+' products'}
+  else{document.getElementById('cyc-name').textContent='No products yet';document.getElementById('cyc-sub').textContent='Add products in the Products tab'}
+  renderColorDots();
+}
+function cycleProd(dir){if(!products.length)return;pvProdIdx=(pvProdIdx+dir+products.length)%products.length;updateCycleBar();livePreview()}
+function previewProd(idx){pvProdIdx=idx;updateCycleBar();livePreview();switchTab('preview')}
+
+function checkReady(){
+  const ok=!!(bgImg&&getGarment()&&products.length>0&&colors.length>0);
+  document.getElementById('gen-btn').disabled=!ok;
+  if(ok)setStatus('Ready — '+products.length+' products x '+colors.length+' colors = '+(products.length*colors.length)+' mockups','ok');
+  else setStatus('Upload background, garment blank, add products and colors to begin');
+}
+
+async function generateAll(){
+  if(!bgImg||!getGarment()||!products.length||!colors.length)return;
+  document.getElementById('gen-btn').disabled=true;document.getElementById('zip-btn').disabled=true;
+  processedBlobs=[];document.getElementById('results-grid').innerHTML='';
+  const total=products.length*colors.length;let done=0;
+  setStatus('Generating '+total+' mockups...','busy');setProgress(0);
+  const gType=document.getElementById('garment-sel').value;
+  for(const prod of products){
+    const fi=prod.frontId?lib.fronts.find(x=>x.id===prod.frontId)?.img:null;
+    const bi=prod.backId?lib.backs.find(x=>x.id===prod.backId)?.img:null;
+    const sb=prod.name.replace(/[^a-z0-9_\-]/gi,'_');
+    for(const col of colors){
+      const canvas=document.createElement('canvas');
+      drawComposite(canvas,col.hex,col.name,fi,bi,prod);
+      const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.92));
+      const url=URL.createObjectURL(blob);
+      const fname=sb+'/'+gType+'_'+col.name.toLowerCase().replace(/\s+/g,'_')+'.jpg';
+      const idx=processedBlobs.length;
+      processedBlobs.push({blob,url,filename:fname,color:col,product:prod.name});
+      const card=document.createElement('div');card.className='res-card';
+      card.innerHTML='<img src="'+url+'" loading="lazy"><div class="res-foot"><div class="res-dot" style="background:'+col.hex+'"></div><span class="res-name" title="'+prod.name+' - '+col.name+'">'+prod.name+' · '+col.name+'</span><button class="res-dl" onclick="dlOne('+idx+')">&#8595;</button></div>';
+      document.getElementById('results-grid').appendChild(card);
+      done++;setProgress(Math.round(done/total*100));setStatus(done+'/'+total+' — '+prod.name+' · '+col.name,'busy');
+      await new Promise(r=>setTimeout(r,10));
+    }
+  }
+  document.getElementById('res-cnt').textContent=processedBlobs.length;
+  setStatus('Done — '+total+' mockups generated','ok');
+  renderMapping();
+  document.getElementById('gen-btn').disabled=false;document.getElementById('zip-btn').disabled=false;document.getElementById('upload-btn').disabled=false;
+  switchTab('results');
+}
+function dlOne(i){const{url,filename}=processedBlobs[i];const a=document.createElement('a');a.href=url;a.download=filename.split('/').pop();a.click()}
+async function downloadZip(){
+  if(!processedBlobs.length){alert('Generate mockups first.');return}
+  setStatus('Creating ZIP...','busy');
+  const zip=new JSZip();const folder=zip.folder('ironwood_mockups');
+  for(const{blob,filename}of processedBlobs){const ab=await blob.arrayBuffer();folder.file(filename,ab)}
+  const content=await zip.generateAsync({type:'blob'});
+  const url=URL.createObjectURL(content);const a=document.createElement('a');a.href=url;a.download='ironwood_mockups.zip';a.click();
+  setStatus('ZIP downloaded','ok');
+}
+
+
+
+
+
+
+// ════════════════════════════════════════════════════════════
+// SHOPIFY LIVE CONNECTION
+// ════════════════════════════════════════════════════════════
+let shopifyProducts = []; // [{id, title, variants:[{id,title,option1}]}]
+let mockupMapping = {};   // {productName: shopifyProductId}
+
+async function shopifyFetch(path, method='GET', body=null) {
+  const domain = document.getElementById('sh-domain').value.trim();
+  const token  = document.getElementById('sh-token').value.trim();
+  const proxy  = document.getElementById('sh-proxy').value.trim();
+  if (!domain || !token) throw new Error('Missing domain or token');
+
+  if (proxy) {
+    // Route through your server proxy to avoid CORS
+    const resp = await fetch(proxy, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({domain, token, path, method, body})
+    });
+    if (!resp.ok) throw new Error('Proxy error: ' + resp.status);
+    return resp.json();
+  } else {
+    // Direct call — works when hosted on same origin or if Shopify allows it
+    const opts = {method, headers:{'X-Shopify-Access-Token':token,'Content-Type':'application/json'}};
+    if (body) opts.body = JSON.stringify(body);
+    const resp = await fetch('https://'+domain+path, opts);
+    if (!resp.ok) throw new Error('Shopify API error: ' + resp.status + ' — if you see a CORS error, add your proxy URL above');
+    return resp.json();
+  }
+}
+
+async function connectShopify() {
+  const btn = document.getElementById('connect-btn');
+  const status = document.getElementById('connect-status');
+  btn.disabled = true; btn.textContent = 'Connecting...';
+  status.textContent = ''; status.style.color = 'var(--muted)';
+  try {
+    // Fetch products (up to 250)
+    const data = await shopifyFetch('/admin/api/2024-01/products.json?limit=250&fields=id,title,variants,image');
+    shopifyProducts = data.products || [];
+    status.textContent = 'Connected — ' + shopifyProducts.length + ' products loaded';
+    status.style.color = '#7ab860';
+    document.getElementById('upload-btn').disabled = false;
+    renderMapping();
+    autoMatch();
+  } catch(e) {
+    status.textContent = 'Error: ' + e.message;
+    status.style.color = 'var(--red2)';
+  }
+  btn.disabled = false; btn.textContent = 'Connect & Fetch Products';
+}
+
+function renderMapping() {
+  const el = document.getElementById('sh-mapping');
+  if (!processedBlobs.length) {
+    el.innerHTML = '<div style="font-size:12px;color:var(--muted);text-align:center;padding:2rem">Your 201 products are loaded. Generate mockups first using the sidebar, then they will appear here to map to your Shopify products.</div>';
+    return;
+  }
+  // Group blobs by product name
+  const groups = {};
+  for (const b of processedBlobs) {
+    if (!groups[b.product]) groups[b.product] = [];
+    groups[b.product].push(b);
+  }
+  // Store entries globally so event handlers can look up by index
+  window._mapEntries = Object.entries(groups);
+  const productOpts = '<option value="">— Select Shopify product —</option>'
+    + shopifyProducts.map(p => `<option value="${p.id}">${p.title}</option>`).join('');
+
+  el.innerHTML = window._mapEntries.map(([name, blobs], idx) => {
+    const thumb = blobs[0];
+    const mapped = mockupMapping[name];
+    const safeId = 'mrow_' + idx;
+    return `<div class="sh-map-row" id="${safeId}">
+      <img class="sh-map-thumb" src="${thumb.url}">
+      <span class="sh-map-name" title="${name}">${name}</span>
+      <select class="sh-map-select" onchange="setMappingByIdx(${idx},this.value)">
+        ${productOpts}
+      </select>
+      <span class="sh-map-status ${mapped?'matched':'unmatched'}" id="mapst_${idx}">${mapped?'Mapped':'Unmapped'}</span>
+    </div>`;
+  }).join('');
+
+  // Restore existing mappings into dropdowns
+  window._mapEntries.forEach(([name], idx) => {
+    const pid = mockupMapping[name];
+    if (!pid) return;
+    const row = document.getElementById('mrow_' + idx);
+    if (row) {
+      const sel = row.querySelector('select');
+      if (sel) sel.value = pid;
+    }
+  });
+}
+
+function setMappingByIdx(idx, shopifyId) {
+  if (!window._mapEntries) return;
+  const name = window._mapEntries[idx]?.[0];
+  if (!name) return;
+  if (shopifyId) mockupMapping[name] = shopifyId;
+  else delete mockupMapping[name];
+  const st = document.getElementById('mapst_' + idx);
+  if (st) {
+    st.textContent = shopifyId ? 'Mapped' : 'Unmapped';
+    st.className = 'sh-map-status ' + (shopifyId ? 'matched' : 'unmatched');
+  }
+}
+
+function setMapping(productName, shopifyId) {
+  if (shopifyId) mockupMapping[productName] = shopifyId;
+  else delete mockupMapping[productName];
+  // Update status badge by finding the entry index
+  if (window._mapEntries) {
+    const idx = window._mapEntries.findIndex(([n]) => n === productName);
+    if (idx >= 0) {
+      const st = document.getElementById('mapst_' + idx);
+      if (st) {
+        st.textContent = shopifyId ? 'Mapped' : 'Unmapped';
+        st.className = 'sh-map-status ' + (shopifyId ? 'matched' : 'unmatched');
+      }
+      const row = document.getElementById('mrow_' + idx);
+      if (row) {
+        const sel = row.querySelector('select');
+        if (sel && shopifyId) sel.value = shopifyId;
+      }
+    }
+  }
+}
+
+function autoMatch() {
+  // Try to match mockup product names to Shopify product titles by similarity
+  if (!shopifyProducts.length || !processedBlobs.length) return;
+  const groups = [...new Set(processedBlobs.map(b => b.product))];
+  let matched = 0;
+  for (const name of groups) {
+    if (mockupMapping[name]) continue; // already mapped
+    const nameLower = name.toLowerCase().replace(/[^a-z0-9]/g,' ').trim();
+    let best = null, bestScore = 0;
+    for (const sp of shopifyProducts) {
+      const spLower = sp.title.toLowerCase().replace(/[^a-z0-9]/g,' ').trim();
+      const score = similarity(nameLower, spLower);
+      if (score > bestScore && score > 0.4) { best = sp; bestScore = score; }
+    }
+    if (best) { mockupMapping[name] = String(best.id); matched++; }
+  }
+  renderMapping();
+  setStatus('Auto-matched ' + matched + ' of ' + groups.length + ' products', 'ok');
+}
+
+function similarity(a, b) {
+  // Simple word overlap score
+  const wa = new Set(a.split(' ').filter(Boolean));
+  const wb = new Set(b.split(' ').filter(Boolean));
+  let common = 0;
+  for (const w of wa) if (wb.has(w)) common++;
+  return common / Math.max(wa.size, wb.size, 1);
+}
+
+function clearMapping() { mockupMapping = {}; renderMapping(); }
+
+async function uploadMockups() {
+  if (!processedBlobs.length) { alert('Generate mockups first.'); return; }
+  const domain = document.getElementById('sh-domain').value.trim();
+  const token  = document.getElementById('sh-token').value.trim();
+  if (!domain || !token) { alert('Connect to Shopify first.'); return; }
+
+  const log = document.getElementById('upload-log');
+  log.style.display = 'block'; log.innerHTML = '';
+  const mode = document.getElementById('sh-mode').value;
+  let uploaded = 0, skipped = 0, failed = 0;
+  const total = processedBlobs.length;
+  setStatus('Uploading...', 'busy'); setProgress(0);
+
+  for (let i = 0; i < processedBlobs.length; i++) {
+    const item = processedBlobs[i];
+    const shopifyId = mockupMapping[item.product];
+    if (!shopifyId) { skipped++; log.innerHTML += '⚠ Skipped (not mapped): ' + item.product + '\n'; continue; }
+
+    // Find matching variant by color name
+    const sp = shopifyProducts.find(p => String(p.id) === shopifyId);
+    const colorName = item.color.name.toLowerCase();
+    const variant = sp?.variants?.find(v =>
+      (v.option1||'').toLowerCase().includes(colorName) ||
+      (v.title||'').toLowerCase().includes(colorName)
+    );
+
+    const ab = await item.blob.arrayBuffer();
+    const b64 = btoa(String.fromCharCode(...new Uint8Array(ab)));
+    const fname = item.filename.split('/').pop();
+    const variantIds = (mode === 'variant' && variant) ? [variant.id] : [];
+
+    try {
+      const resp = await shopifyFetch(
+        '/admin/api/2024-01/products/' + shopifyId + '/images.json',
+        'POST',
+        {image: {attachment: b64, filename: fname, variant_ids: variantIds}}
+      );
+      if (resp.image) {
+        uploaded++;
+        log.innerHTML += '✓ ' + item.product + ' — ' + item.color.name + (variant?' → variant #'+variant.id:'') + '\n';
+      } else {
+        failed++;
+        log.innerHTML += '✗ ' + item.product + ': ' + JSON.stringify(resp.errors) + '\n';
+      }
+    } catch(e) {
+      failed++;
+      log.innerHTML += '✗ ' + item.product + ': ' + e.message + '\n';
+    }
+    log.scrollTop = log.scrollHeight;
+    setProgress(Math.round((i+1)/total*100));
+    await new Promise(r => setTimeout(r, 400)); // respect rate limits
+  }
+  setStatus('Upload done — ' + uploaded + ' uploaded, ' + skipped + ' skipped, ' + failed + ' failed', failed?'err':'ok');
+}
+const TAB_IDS=['library','templates','products','preview','results','shopify','guide'];
+function switchTab(id){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  document.querySelectorAll('.mtab')[TAB_IDS.indexOf(id)].classList.add('active');
+  if(id==='preview'){updateCycleBar();livePreview()}if(id==='templates'){tmplPreview()}if(id==='shopify'){renderMapping()}
+}
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();cycleProd(-1)}
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();cycleProd(1)}
+});
+
+// Render UI immediately with defaults so tabs/uploads always work
+renderColors();renderTemplates();updateTmplSel();updateTmplDesignSelects();
+updatePbGrids();renderProdList();updateCycleBar();checkReady();
+
+// Then restore saved session on top (async - won't block UI)
+loadState().then(()=>{
+  renderColors();renderTemplates();updateTmplSel();updateTmplDesignSelects();
+  updatePbGrids();renderProdList();updateCycleBar();renderLib();checkReady();
+}).catch(err=>{
+  console.warn('Session restore skipped:', err);
+  setStatus('Ready','ok');
+});
+window.addEventListener('resize',()=>{
+  const active=document.querySelector('.tab-pane.active');
+  if(!active)return;
+  if(active.id==='tab-templates')tmplPreview();
+  else if(active.id==='tab-preview')livePreview();
+});
+</script>
+</body>
+</html>
